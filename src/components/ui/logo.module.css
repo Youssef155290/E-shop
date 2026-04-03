@@ -1,0 +1,36 @@
+.logoLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logoText {
+  font-size: 1.5rem;
+  font-family: var(--font-playfair), serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.5s ease;
+}
+
+@media (min-width: 768px) {
+  .logoText {
+    font-size: 1.875rem;
+  }
+}
+
+.logoLink:hover .logoText {
+  color: var(--accent);
+}
+
+.logoUnderline {
+  height: 1px;
+  width: 0;
+  background-color: var(--accent);
+  transition: all 0.7s ease;
+  opacity: 0.6;
+  margin-top: 0.25rem;
+}
+
+.logoLink:hover .logoUnderline {
+  width: 100%;
+}

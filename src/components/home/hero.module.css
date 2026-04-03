@@ -1,0 +1,122 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--background);
+}
+
+.bgWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+}
+
+.bgImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--foreground);
+}
+
+.subtitle {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: rgba(26, 26, 26, 0.8);
+}
+
+.title {
+  margin-bottom: 2rem;
+  font-family: var(--font-playfair), serif;
+  line-height: 1.1;
+  font-size: clamp(3rem, 8vw, 6rem);
+}
+
+.titleAccent {
+  color: var(--accent);
+  font-style: italic;
+  padding-right: 0.5rem;
+}
+
+.shopButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  padding: 1rem 2rem;
+  font-weight: 500;
+  color: var(--foreground);
+  transition: all 0.3s ease;
+}
+
+.shopButton:hover {
+  border-color: var(--foreground);
+  background-color: var(--foreground);
+  color: white;
+}
+
+.shopButtonText {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.scrollText {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(26, 26, 26, 0.6);
+}
+
+.scrollLine {
+  height: 2.5rem;
+  width: 1px;
+  background-color: rgba(26, 26, 26, 0.2);
+  overflow: hidden;
+}
+
+.scrollMovingLine {
+  height: 50%;
+  width: 100%;
+  background-color: var(--foreground);
+}

@@ -1,0 +1,191 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transition: all 0.5s ease-in-out;
+}
+
+.headerTransparent {
+  background-color: transparent;
+  padding: 1.5rem 0;
+}
+
+.headerGlass {
+  background-color: rgba(252, 250, 247, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobileMenuBtn {
+  color: var(--foreground);
+  transition: color 0.3s ease;
+}
+
+.mobileMenuBtn:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .mobileMenuBtn {
+    display: none;
+  }
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .desktopNav {
+    display: flex;
+  }
+}
+
+.navLink {
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.navLink:hover {
+  color: var(--accent);
+}
+
+.logoContainer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.iconGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.iconBtn {
+  color: var(--foreground);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.iconBtn:hover {
+  color: var(--accent);
+}
+
+.desktopIcon {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktopIcon {
+    display: block;
+  }
+}
+
+.cartBadge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 10px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+/* Mobile Drawer */
+.drawerOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(252, 250, 247, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 20rem;
+  max-width: 80vw;
+  background-color: var(--card);
+  z-index: 70;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.closeBtn {
+  color: var(--foreground);
+  transition: color 0.3s ease;
+}
+
+.closeBtn:hover {
+  color: var(--accent);
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex-grow: 1;
+}
+
+.drawerNavLink {
+  font-size: 1.5rem;
+  font-family: var(--font-playfair), serif;
+  transition: color 0.3s ease;
+}
+
+.drawerNavLink:hover {
+  color: var(--accent);
+}
+
+.drawerFooter {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.drawerFooterLink {
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.drawerFooterLink:hover {
+  color: var(--accent);
+}
