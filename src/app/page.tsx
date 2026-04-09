@@ -1,13 +1,16 @@
 import Header from "@/components/layout/Header";
 import Hero from "@/components/home/Hero";
-import { MOCK_PRODUCTS, MOCK_CATEGORIES } from "@/lib/shopify/mockData";
+import { MOCK_CATEGORIES } from "@/lib/shopify/mockData";
+import { getProducts } from "@/lib/shopify";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
-import AddToCartButton from "@/components/cart/AddToCartButton";
 import FadeIn from "@/components/ui/FadeIn";
+import ProductCard from "@/components/home/ProductCard";
 
-export default function Home() {
+export default async function Home() {
+  const products = await getProducts();
+
   return (
     <main className={styles.pageContainer}>
       <Header />
@@ -59,36 +62,9 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className={styles.productsGrid}>
-            {MOCK_PRODUCTS.map((product, index) => (
-              <FadeIn key={product.id} delay={index * 0.1}>
-                <div className={styles.productCard}>
-                  <div className={styles.productImageContainer}>
-                    <Image
-                      src={product.featuredImage.url}
-                      alt={product.featuredImage.altText}
-                      fill
-                      className={styles.productImage}
-                    />
-                    <div className={styles.productOverlay} />
-                    
-                    <div className={styles.quickAdd}>
-                      <AddToCartButton 
-                        className={styles.quickAddButton} 
-                        product={product} 
-                      />
-                    </div>
-                    
-                    <span className={styles.availabilityTag}>
-                      Disponible
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className={styles.productTitle}>{product.title}</h3>
-                    <p className={styles.productPrice}>${product.price.amount}</p>
-                  </div>
-                </div>
-              </FadeIn>
+        <div className={styles.productsGrid}>
+            {products.map((product: any, index: number) => (
+              <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
         </div>

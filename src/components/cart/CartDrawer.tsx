@@ -57,8 +57,8 @@ export default function CartDrawer() {
                   <div key={item.product.id} className={styles.cartItem}>
                     <div className={styles.itemImageContainer}>
                       <Image
-                        src={item.product.featuredImage.url}
-                        alt={item.product.featuredImage.altText}
+                        src={item.product.featuredImage?.url || "/images/bright_lux_hero_1775207758214.png"}
+                        alt={item.product.featuredImage?.altText || item.product.title}
                         fill
                         className={styles.itemImage}
                       />
@@ -97,7 +97,30 @@ export default function CartDrawer() {
                 </div>
                 <button
                   className={styles.checkoutBtn}
-                  onClick={() => alert("Checkout flow coming soon!")}
+                  onClick={async () => {
+                    // Check if it's mock data
+                    if (items.some((item) => item.product.id.includes("Product/"))) {
+                      alert("You are viewing mock products! Once you add real items to Shopify, this will redirect to checkout.");
+                      return;
+                    }
+
+                    try {
+                      const { handleCheckout } = await import('@/app/actions');
+                      const cartItems = items.map(item => ({
+                        variantId: (item.product as any).variantId || item.product.id,
+                        quantity: item.quantity
+                      }));
+                      
+                      const result = await handleCheckout(cartItems);
+                      if (result.url) {
+                        window.location.href = result.url;
+                      } else {
+                        alert("Failed to create checkout session.");
+                      }
+                    } catch (err) {
+                      console.error("Checkout error:", err);
+                    }
+                  }}
                 >
                   Proceed to Checkout
                 </button>
