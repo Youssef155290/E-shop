@@ -1,13 +1,13 @@
 .productPage {
-  max-width: 1200px;
+  max-width: 1300px;
   margin: 0 auto;
-  padding: 8rem 1rem 4rem 1rem;
+  padding: 8rem 2rem 4rem 2rem;
 }
 
 .layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3rem;
+  gap: 0;
   background-color: white;
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.05);
@@ -20,33 +20,52 @@
   }
 }
 
+/* Image takes up exactly the left half, with a square or slightly tall ratio */
 .imageSection {
   position: relative;
   width: 100%;
-  aspect-ratio: 3/4;
+  min-height: 500px;
   background-color: #f7f7f7;
+}
+
+@media (min-width: 768px) {
+  .imageSection {
+    aspect-ratio: 4/5;
+    min-height: auto;
+  }
 }
 
 .productImage {
   object-fit: cover;
 }
 
+/* Right side: scrollable form area */
 .formSection {
-  padding: 2rem;
+  padding: 2.5rem;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  max-height: none;
+}
+
+@media (min-width: 768px) {
+  .formSection {
+    max-height: 85vh;
+    padding: 3rem;
+  }
 }
 
 .title {
   font-family: var(--font-playfair), serif;
-  font-size: 2.5rem;
+  font-size: 2rem;
   margin-bottom: 0.5rem;
   color: black;
+  word-wrap: break-word;
 }
 
 .description {
   color: #666;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.6;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
