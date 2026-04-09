@@ -14,9 +14,10 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function ProductPage({ params }: { params: { handle: string } }) {
+export default async function ProductPage({ params }: { params: Promise<{ handle: string }> }) {
+  const resolvedParams = await params;
   const products = await getProducts();
-  const product = products.find((p: any) => p.handle === params.handle);
+  const product = products.find((p: any) => p.handle === resolvedParams.handle);
 
   if (!product) {
     notFound();
