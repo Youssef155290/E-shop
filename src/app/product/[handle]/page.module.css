@@ -1,0 +1,52 @@
+.productPage {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 1rem 4rem 1rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.imageSection {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  background-color: #f7f7f7;
+}
+
+.productImage {
+  object-fit: cover;
+}
+
+.formSection {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-family: var(--font-playfair), serif;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: black;
+}
+
+.description {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}

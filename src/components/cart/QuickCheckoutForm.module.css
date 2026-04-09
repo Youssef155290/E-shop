@@ -1,11 +1,6 @@
 .formContainer {
-  padding: 1rem;
-  background-color: white;
-  border: 1px solid var(--border);
-  border-top: none;
-  border-radius: 0 0 8px 8px;
-  grid-column: 1 / -1;
   width: 100%;
+  background-color: white;
 }
 
 .headerSection {
