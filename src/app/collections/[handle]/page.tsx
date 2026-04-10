@@ -5,6 +5,8 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import FadeIn from "@/components/ui/FadeIn";
 
+export const dynamic = 'force-dynamic';
+
 export default async function CollectionPage({ params }: { params: Promise<{ handle: string }> }) {
   const resolvedParams = await params;
   const isAll = resolvedParams.handle === "all";
