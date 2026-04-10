@@ -14,7 +14,7 @@ export default function ProductCard({ product, index }: { product: any, index: n
         <div className={styles.productCard}>
           <Link href={`/product/${product.handle}`} className={styles.productImageContainer} style={{ display: 'block' }}>
             <Image
-              src={product.featuredImage?.url || "/images/bright_lux_hero_1775207758214.png"}
+              src={product.featuredImage?.url || "/placeholder.jpg"}
               alt={product.featuredImage?.altText || product.title}
               fill
               className={styles.productImage}
@@ -51,12 +51,12 @@ export default function ProductCard({ product, index }: { product: any, index: n
             </div>
             
             <span className={styles.availabilityTag}>
-              Disponible
+              {product.availableForSale ? 'Disponible' : 'Épuisé'}
             </span>
           </Link>
           <div style={{ textAlign: 'center' }}>
             <h3 className={styles.productTitle}>{product.title}</h3>
-            <p className={styles.productPrice}>${product.price?.amount || "4500.00"}</p>
+            <p className={styles.productPrice}>{product.price?.amount} {product.price?.currencyCode}</p>
             <Link 
               href={`/product/${product.handle}`}
               style={{ 

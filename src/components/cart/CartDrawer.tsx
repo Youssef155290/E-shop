@@ -57,7 +57,7 @@ export default function CartDrawer() {
                   <div key={item.product.id} className={styles.cartItem}>
                     <div className={styles.itemImageContainer}>
                       <Image
-                        src={item.product.featuredImage?.url || "/images/bright_lux_hero_1775207758214.png"}
+                        src={item.product.featuredImage?.url || "/placeholder.jpg"}
                         alt={item.product.featuredImage?.altText || item.product.title}
                         fill
                         className={styles.itemImage}
@@ -98,12 +98,6 @@ export default function CartDrawer() {
                 <button
                   className={styles.checkoutBtn}
                   onClick={async () => {
-                    // Check if it's mock data
-                    if (items.some((item) => item.product.id.includes("Product/"))) {
-                      alert("You are viewing mock products! Once you add real items to Shopify, this will redirect to checkout.");
-                      return;
-                    }
-
                     try {
                       const { handleCheckout } = await import('@/app/actions');
                       const cartItems = items.map(item => ({

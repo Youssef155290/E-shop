@@ -1,4 +1,4 @@
-import { getProducts } from "@/lib/shopify";
+import { getProducts, getProductByHandle } from "@/lib/shopify";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,26 +6,20 @@ import Header from "@/components/layout/Header";
 import QuickCheckoutForm from "@/components/cart/QuickCheckoutForm";
 import styles from "./page.module.css";
 
-export async function generateStaticParams() {
-  const products = await getProducts();
-  return products.map((p: any) => ({
-    handle: p.handle,
-  }));
-}
+export const dynamic = 'force-dynamic';
 
 export default async function ProductPage({ params }: { params: Promise<{ handle: string }> }) {
   const resolvedParams = await params;
-  const products = await getProducts();
-  const product = products.find((p: any) => p.handle === resolvedParams.handle);
+  const product = await getProductByHandle(resolvedParams.handle);
 
   if (!product) {
     notFound();
   }
 
-  // Related products: same category but different product, fallback to random others
-  const relatedProducts = products
+  // Fetch all products for "related" section (exclude current)
+  const allProducts = await getProducts();
+  const relatedProducts = allProducts
     .filter((p: any) => p.id !== product.id)
-    .sort(() => 0.5 - Math.random())
     .slice(0, 4);
 
   return (
@@ -44,13 +38,19 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
         {/* Main Product Layout */}
         <div className={styles.layout}>
           <div className={styles.imageSection}>
-            <Image
-              src={product.featuredImage?.url || "/images/bright_lux_hero_1775207758214.png"}
-              alt={product.featuredImage?.altText || product.title}
-              fill
-              className={styles.productImage}
-              priority
-            />
+            {product.featuredImage?.url ? (
+              <Image
+                src={product.featuredImage.url}
+                alt={product.featuredImage.altText || product.title}
+                fill
+                className={styles.productImage}
+                priority
+              />
+            ) : (
+              <div style={{ background: '#f0ede8', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ fontSize: '1.5rem', color: '#999' }}>{product.title}</span>
+              </div>
+            )}
           </div>
           
           <div className={styles.formSection}>
@@ -60,33 +60,41 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
           </div>
         </div>
 
-        {/* Related Products Section */}
-        <section className={styles.relatedSection}>
-          <div className={styles.relatedHeader}>
-            <span className={styles.relatedSubtitle}>You May Also Like</span>
-            <h2 className={styles.relatedTitle}>Related Products</h2>
-          </div>
-          
-          <div className={styles.relatedGrid}>
-            {relatedProducts.map((p: any) => (
-              <Link key={p.id} href={`/product/${p.handle}`} className={styles.relatedCard}>
-                <div className={styles.relatedImageContainer}>
-                  <Image
-                    src={p.featuredImage?.url || "/images/bright_lux_hero_1775207758214.png"}
-                    alt={p.featuredImage?.altText || p.title}
-                    fill
-                    className={styles.relatedImage}
-                  />
-                  <div className={styles.relatedImageOverlay} />
-                </div>
-                <div className={styles.relatedInfo}>
-                  <h3 className={styles.relatedProductTitle}>{p.title}</h3>
-                  <p className={styles.relatedProductPrice}>${p.price?.amount}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
+        {/* Related Products */}
+        {relatedProducts.length > 0 && (
+          <section className={styles.relatedSection}>
+            <div className={styles.relatedHeader}>
+              <span className={styles.relatedSubtitle}>You May Also Like</span>
+              <h2 className={styles.relatedTitle}>Related Products</h2>
+            </div>
+            
+            <div className={styles.relatedGrid}>
+              {relatedProducts.map((p: any) => (
+                <Link key={p.id} href={`/product/${p.handle}`} className={styles.relatedCard}>
+                  <div className={styles.relatedImageContainer}>
+                    {p.featuredImage?.url ? (
+                      <Image
+                        src={p.featuredImage.url}
+                        alt={p.featuredImage.altText || p.title}
+                        fill
+                        className={styles.relatedImage}
+                      />
+                    ) : (
+                      <div style={{ background: '#f0ede8', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <span style={{ color: '#999' }}>{p.title}</span>
+                      </div>
+                    )}
+                    <div className={styles.relatedImageOverlay} />
+                  </div>
+                  <div className={styles.relatedInfo}>
+                    <h3 className={styles.relatedProductTitle}>{p.title}</h3>
+                    <p className={styles.relatedProductPrice}>{p.price?.amount} {p.price?.currencyCode}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </>
   );

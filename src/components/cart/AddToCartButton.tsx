@@ -1,7 +1,7 @@
 "use client";
 
 import { useCart } from "@/context/CartContext";
-import { Product } from "@/lib/shopify/mockData";
+import { Product } from "@/lib/shopify/types";
 import { motion } from "framer-motion";
 
 export default function AddToCartButton({ 
